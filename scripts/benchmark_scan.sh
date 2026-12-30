@@ -36,9 +36,64 @@ print(time.perf_counter_ns())
 PY
 }
 
+# Probe once: GNU stat -c, then BSD stat -f, then Python os.stat.
+# GNU `stat -f` means --file-system, so never try BSD flags unless GNU -c failed.
+STAT_MODE="python"
+if stat -c '%s' "${BASH_SOURCE[0]}" >/dev/null 2>&1; then
+  STAT_MODE="gnu"
+elif stat -f '%z' "${BASH_SOURCE[0]}" >/dev/null 2>&1; then
+  STAT_MODE="bsd"
+fi
+
+# Confirm the portable size helper works on this host before the timed scan.
+file_size() {
+  local path="$1"
+  case "${STAT_MODE}" in
+    gnu)
+      stat -c '%s' "${path}"
+      ;;
+    bsd)
+      stat -f '%z' "${path}"
+      ;;
+    python)
+      python3 -c 'import os,sys; print(os.stat(sys.argv[1]).st_size)' "${path}"
+      ;;
+    *)
+      echo "error: unsupported stat mode: ${STAT_MODE}" >&2
+      return 1
+      ;;
+  esac
+}
+file_size "${BASH_SOURCE[0]}" >/dev/null
+
+# Print "SIZE MTIME" the same way GNU `stat -c '%s %Y'` did.
+stat_size_mtime() {
+  local path="$1"
+  case "${STAT_MODE}" in
+    gnu)
+      stat -c '%s %Y' "${path}"
+      ;;
+    bsd)
+      stat -f '%z %m' "${path}"
+      ;;
+    python)
+      python3 -c 'import os,sys; st=os.stat(sys.argv[1]); print("%d %d" % (st.st_size, int(st.st_mtime)))' "${path}"
+      ;;
+    *)
+      echo "error: unsupported stat mode: ${STAT_MODE}" >&2
+      return 1
+      ;;
+  esac
+}
+
 shell_start="$(now_ns)"
-# Per-file subprocess scanning: find launches stat and head for every markdown file.
-find "${TREE}" -type f -name '*.md' -exec stat -c '%s %Y' {} \; -exec head -n 1 {} \; >/dev/null
+# Per-file subprocess scanning: stat size/mtime and head for every markdown file.
+MD_LIST="${TMPDIR_BENCH}/markdown-files.nul"
+find "${TREE}" -type f -name '*.md' -print0 > "${MD_LIST}"
+while IFS= read -r -d '' md_file; do
+  stat_size_mtime "${md_file}" >/dev/null
+  head -n 1 "${md_file}" >/dev/null
+done < "${MD_LIST}"
 shell_end="$(now_ns)"
 
 python_start="$(now_ns)"
