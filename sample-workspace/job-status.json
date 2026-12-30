@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "name": "sample-backup",
+      "last_exit": 0,
+      "status": "ok"
+    },
+    {
+      "name": "sample-sync",
+      "last_exit": 0,
+      "status": "ok"
+    },
+    {
+      "name": "sample-digest",
+      "last_exit": 0,
+      "status": "ok"
+    }
+  ]
+}

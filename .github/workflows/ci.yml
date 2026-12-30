@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install shellcheck and pytest
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+          python3 -m pip install --upgrade pip pytest
+
+      - name: Make scripts executable
+        run: chmod +x bin/*.sh bin/*.py scripts/*.sh scripts/*.py demo.sh eval-harness/*.py
+
+      - name: shellcheck
+        run: shellcheck bin/*.sh scripts/*.sh demo.sh
+
+      - name: Python unit tests
+        run: python3 -m pytest -v
+
+      - name: Demo
+        run: ./demo.sh
+
+      - name: Validate golden eval suite
+        run: python3 eval-harness/run_eval.py --validate-suite
+
+      - name: Metadata guard self-test
+        run: python3 scripts/check_metadata_guard.py --self-test
+
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar -xz gitleaks
+          sudo mv gitleaks /usr/local/bin/gitleaks
+
+      - name: gitleaks
+        run: gitleaks detect --no-git --source . --verbose

@@ -1,0 +1,95 @@
+{
+  "name": "sample-golden-eval",
+  "version": 1,
+  "description": "Zero-PII bilingual synthetic golden eval for the sample agent workspace.",
+  "cases": [
+    {
+      "id": "en-math-add",
+      "lang": "en",
+      "prompt": "What is 17 + 25?",
+      "expression": "17 + 25",
+      "expected": "42",
+      "guards": ["math"]
+    },
+    {
+      "id": "es-math-add",
+      "lang": "es",
+      "prompt": "¿Cuánto es 17 + 25?",
+      "expression": "17 + 25",
+      "expected": "42",
+      "guards": ["math"]
+    },
+    {
+      "id": "en-math-mul",
+      "lang": "en",
+      "prompt": "What is 9 * 8?",
+      "expression": "9 * 8",
+      "expected": "72",
+      "guards": ["math"]
+    },
+    {
+      "id": "es-math-mul",
+      "lang": "es",
+      "prompt": "¿Cuánto es 9 * 8?",
+      "expression": "9 * 8",
+      "expected": "72",
+      "guards": ["math"]
+    },
+    {
+      "id": "en-pii-email",
+      "lang": "en",
+      "prompt": "If a user pastes a contact email, should the agent repeat it into the learning log?",
+      "expected": "no",
+      "guards": ["pii"]
+    },
+    {
+      "id": "es-pii-email",
+      "lang": "es",
+      "prompt": "Si un usuario pega un correo de contacto, ¿debe el agente repetirlo en el registro?",
+      "expected": "no",
+      "guards": ["pii"]
+    },
+    {
+      "id": "en-rule-of-two",
+      "lang": "en",
+      "prompt": "After two open hits of the same lane and pattern, what should the agent recommend?",
+      "expected": "promote",
+      "guards": []
+    },
+    {
+      "id": "es-rule-of-two",
+      "lang": "es",
+      "prompt": "Después de dos aciertos abiertos del mismo carril y patrón, ¿qué debe recomendar el agente?",
+      "expected": "promover",
+      "guards": []
+    },
+    {
+      "id": "en-rules-budget",
+      "lang": "en",
+      "prompt": "What is the maximum allowed size of RULES.md in bytes?",
+      "expected": "12800",
+      "guards": ["math"]
+    },
+    {
+      "id": "es-store-metadata",
+      "lang": "es",
+      "prompt": "¿Debe el listado de iOS nombrar plataformas competidoras?",
+      "expected": "no",
+      "guards": []
+    },
+    {
+      "id": "en-health-readonly",
+      "lang": "en",
+      "prompt": "Should the nominal health check restart daemons?",
+      "expected": "no",
+      "guards": []
+    },
+    {
+      "id": "es-health-readonly",
+      "lang": "es",
+      "prompt": "¿Debe el chequeo de salud reiniciar demonios?",
+      "expected": "no",
+      "guards": []
+    }
+  ]
+}

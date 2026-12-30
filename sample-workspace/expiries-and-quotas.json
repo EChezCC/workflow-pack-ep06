@@ -1,0 +1,28 @@
+{
+  "expiries": [
+    {
+      "name": "sample-api-token",
+      "expires_on": "2027-01-20",
+      "notes": "Placeholder token for the Acme sample workspace."
+    },
+    {
+      "name": "sample-ci-deploy-key",
+      "expires_on": "2027-06-01",
+      "notes": "Placeholder deploy credential with a long remaining window."
+    }
+  ],
+  "quotas": [
+    {
+      "name": "free-tier-db-rows",
+      "used": 62000,
+      "limit": 100000,
+      "unit": "rows/day"
+    },
+    {
+      "name": "object-storage",
+      "used": 18,
+      "limit": 50,
+      "unit": "GB"
+    }
+  ]
+}
