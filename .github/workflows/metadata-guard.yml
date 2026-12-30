@@ -1,0 +1,24 @@
+name: metadata-guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scan-ios-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Self-test metadata guard
+        run: python3 scripts/check_metadata_guard.py --self-test
+
+      - name: Scan sample iOS listing
+        run: python3 scripts/check_metadata_guard.py sample-workspace/metadata

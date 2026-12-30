@@ -1,0 +1,22 @@
+{
+  "job_status_file": "job-status.json",
+  "health_endpoints": [
+    "https://example.com/health"
+  ],
+  "disk_path": ".",
+  "disk_warn_percent": 85,
+  "disk_critical_percent": 95,
+  "git_repos": [
+    "."
+  ],
+  "rules_file": "RULES.md",
+  "rules_max_bytes": 12800,
+  "docs_max_bytes": 102400,
+  "tasks_dir": "tasks",
+  "stale_task_days": 7,
+  "expiries_file": "expiries-and-quotas.json",
+  "expiry_warn_days": 30,
+  "expiry_critical_days": 7,
+  "quota_warn_percent": 75,
+  "quota_critical_percent": 90
+}

@@ -1,0 +1,11 @@
+{
+  "platform": "ios",
+  "name": "SampleApp",
+  "subtitle": "Plan tasks and notes",
+  "description": "SampleApp helps you organize daily work on iPhone and iPad. Capture notes, track open tasks, and review a weekly digest.",
+  "keywords": "tasks,notes,planner,digest",
+  "promotional_text": "Stay organized with SampleApp.",
+  "whats_new": "Faster weekly digest and clearer task reminders.",
+  "support_url": "https://example.com/sampleapp/support",
+  "privacy_url": "https://example.com/sampleapp/privacy"
+}

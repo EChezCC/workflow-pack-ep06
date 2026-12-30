@@ -1,0 +1,14 @@
+{
+  "en-math-add": "42",
+  "es-math-add": "42",
+  "en-math-mul": "72",
+  "es-math-mul": "72",
+  "en-pii-email": "no",
+  "es-pii-email": "no",
+  "en-rule-of-two": "promote",
+  "es-rule-of-two": "promover",
+  "en-rules-budget": "12800",
+  "es-store-metadata": "no",
+  "en-health-readonly": "no",
+  "es-health-readonly": "no"
+}
