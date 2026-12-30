@@ -135,7 +135,12 @@ else
 fi
 
 # --- Pillar 2: HTTP health endpoints ---
-mapfile -t ENDPOINTS < <(cfg_get health_endpoints "https://example.com/health")
+# Bash 3.2-compatible line reader (mapfile is Bash 4+).
+ENDPOINTS=()
+endpoint_line=""
+while IFS= read -r endpoint_line || [[ -n "${endpoint_line}" ]]; do
+  ENDPOINTS+=("${endpoint_line}")
+done < <(cfg_get health_endpoints "https://example.com/health")
 if [[ ${#ENDPOINTS[@]} -eq 0 || -z "${ENDPOINTS[0]:-}" ]]; then
   ENDPOINTS=("https://example.com/health")
 fi
@@ -190,7 +195,11 @@ else
 fi
 
 # --- Pillar 4: dirty git repos ---
-mapfile -t GIT_REPOS < <(cfg_get git_repos ".")
+GIT_REPOS=()
+git_repo_line=""
+while IFS= read -r git_repo_line || [[ -n "${git_repo_line}" ]]; do
+  GIT_REPOS+=("${git_repo_line}")
+done < <(cfg_get git_repos ".")
 if [[ ${#GIT_REPOS[@]} -eq 0 || -z "${GIT_REPOS[0]:-}" ]]; then
   GIT_REPOS=(".")
 fi
